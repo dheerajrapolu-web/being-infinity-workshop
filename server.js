@@ -1,9 +1,73 @@
-const express = require("express");
-const app = express();
-const port = process.env.PORT || 3000;
+const express = require('express');
+const app=express();
+const port=process.env.PORT || 5000;
 
-app.use(express.static("frontened"));
+app.use(express.json());
+app.use(express.static("frontend"));
 
-app .listen(port, function(){
-    console.log("Server is running on : http://localhost:" +port);
+var users=[
+    {
+        "id":1,
+        "name":"john",
+        "gender":"Male",
+        "image":"john.png"
+    },
+    {
+        "id":2,
+        "name":"john Doe",
+        "gender":"Female",
+        "image":"john.Doe.png"
+    }
+]
+
+var nextId=3;
+
+function findIndex(id){
+    for(var i=0;i<users.length;i++)
+    {
+        if(users[i].id===id)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
+app.get("/api/users:id",function(req,res){
+    var id=Number(req.params.id)
+    var index=findIndex(id);
+    if(index===-1)
+    {
+        return res.status(404).json({
+            "message":"User not found with id:"+id
+        });
+    }
+    return res.json(users[index]);
+})
+
+app.post("/api/users",function(req,res){
+    if(!req.body.name || !req.body.gender)
+    {
+        return res.status(400).json({
+            "message":"Atleast name or gender is mandatory"
+        })
+    }
+    var newUser={
+        "id":nextId,
+        "name":req.body.name,
+        "gender":req.body.gender,
+        "image":req.body.image
+        }
+    users.push(newUser);
+    return res.status(200).json({
+        "message":"New user is created",
+        "created":newUser
+    })
+})
+
+app.get("/api/users",function(req,res){
+    return res.status(200).json(users);
+})
+app.listen(port, function(){
+    console.log("Server is running on http://localhost:"+port);
 })
