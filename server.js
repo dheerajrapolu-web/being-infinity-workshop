@@ -8,15 +8,15 @@ app.use(express.static("frontend"));
 var users=[
     {
         "id":1,
-        "name":"John doe",
+        "name":"john",
         "gender":"Male",
-        "image":"john.png"
+        "image":"john.jpeg"
     },
     {
         "id":2,
-        "name":"Jane doe",
+        "name":"john Doe",
         "gender":"Female",
-        "image":"jane.png"
+        "image":"john Doe.jpeg"
     }
 ]
 
